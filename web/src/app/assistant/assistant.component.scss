@@ -1,0 +1,95 @@
+:host { display: contents; }
+
+.fab {
+  position: fixed; z-index: 40;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 16px);
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 0; cursor: pointer;
+  background: var(--brand); color: var(--text-on-brand);
+  box-shadow: var(--shadow-lg);
+  view-transition-name: assistant;
+}
+.fab:active { transform: scale(0.94); }
+.fab--pushed { bottom: calc(var(--safe-bottom) + 16px); }
+
+.panel {
+  position: fixed; z-index: 45;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex; flex-direction: column;
+  background: var(--surface); color: var(--text);
+  animation: rise 0.22s var(--ease);
+}
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+
+.head {
+  display: flex; align-items: center; gap: 8px;
+  padding: calc(var(--safe-top) + 8px) 8px 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.head h2 { flex: 1; margin: 0; font-size: 1rem; }
+.head .btn { min-width: 44px; min-height: 44px; }
+
+.log {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 16px;
+}
+.intro { margin: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.intro p { margin: 0 0 4px; }
+.intro .btn { height: auto; min-height: 44px; padding-top: 8px; padding-bottom: 8px; text-align: left; white-space: normal; }
+
+.msg:has(.act) { width: 100%; max-width: 100%; }
+.msg { max-width: 88%; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.msg--me { align-self: flex-end; align-items: flex-end; }
+.bubble {
+  padding: 9px 13px; border-radius: 16px;
+  background: var(--surface-sunken);
+  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45;
+}
+.msg--me .bubble { background: var(--brand); color: var(--text-on-brand); }
+.act {
+  align-self: stretch; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-lg); padding: 12px;
+}
+.act dl { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+/* A long value, such as an email address, goes under its label rather than breaking both. */
+.act dl div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
+.act dt { color: var(--text-3); flex: 0 1 auto; max-width: 55%; }
+.act dd { margin: 0 0 0 auto; text-align: right; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.act__warn dd { color: var(--danger); }
+.act p { margin: 0; }
+.act__done { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.act__buttons { display: flex; gap: 8px; }
+.act__buttons .btn { flex: 1; min-height: 44px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 6px; }
+.links .btn { min-height: 36px; }
+
+.thinking .bubble { color: var(--text-3); }
+
+.foot { border-top: 1px solid var(--border); padding: 8px 12px calc(8px + var(--safe-bottom)); }
+.foot .alert { margin-bottom: 8px; }
+.compose { display: flex; align-items: flex-end; gap: 8px; }
+/* 16px, or a phone zooms into the box when it is tapped. */
+.compose textarea {
+  flex: 1; min-width: 0; resize: none; max-height: 120px;
+  font: inherit; font-size: 1rem; line-height: 1.4;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 22px; padding: 10px 14px;
+  field-sizing: content;
+}
+.compose .btn { width: 44px; height: 44px; border-radius: 50%; padding: 0; flex: none; }
+.note { margin: 6px 2px 0; }
+.quiet { margin-bottom: 8px; }
+.listening { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text-2); }
+.listening__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); animation: pulse 1.2s var(--ease) infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .listening__dot { animation: none; } }
+
+/* Tablet and desktop: a panel at the side, and the screen stays usable. */
+@media (min-width: 640px) {
+  .fab, .fab--pushed { bottom: 24px; right: 24px; }
+  .panel { left: auto; width: min(400px, 100vw); border-left: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+}
